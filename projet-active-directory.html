@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+<title>Active Directory – Projet | Raphaël</title>
+</head>
+<body>
+<header class="l-header">
+<nav class="nav bd-grid">
+<div><a href="index.html" class="nav__logo">Raphael</a></div>
+<div class="nav__menu" id="nav-menu">
+<ul class="nav__list">
+<li class="nav__item"><a href="index.html#Accueil" class="nav__link">Accueil</a></li>
+<li class="nav__item"><a href="index.html#about" class="nav__link">About</a></li>
+<li class="nav__item"><a href="index.html#BTS_SIO" class="nav__link">BTS SIO</a></li>
+<li class="nav__item"><a href="index.html#Projet" class="nav__link active-link">Projet</a></li>
+<li class="nav__item"><a href="index.html#contact" class="nav__link">Contact</a></li>
+</ul></div>
+<div class="nav__toggle" id="nav-toggle"><i class='bx bx-menu'></i></div>
+</nav>
+</header>
+<main class="l-main">
+<div class="proj bd-grid">
+<a href="index.html#Projet" class="proj__back"><i class='bx bx-left-arrow-alt'></i> Retour aux projets</a>
+<div class="proj-hero">
+<p class="proj-hero__tag">BTS SIO · Option SISR</p>
+<h1 class="proj-hero__title">Mise en place d'<span class="home__title-color">Active Directory</span> et ajout d'une machine au domaine</h1>
+<ul class="proj-meta">
+<li><strong>Date</strong>21 mai 2026</li>
+<li><strong>Serveur</strong>Windows Server 2025 (ORION-AD01)</li>
+<li><strong>Client</strong>Windows 11 (WIN11-PC-01)</li>
+<li><strong>Domaine</strong>raph.ad</li>
+</ul>
+</div>
+<div class="proj-about">
+<h2 class="bts-sio__subtitle">Contexte et objectifs</h2>
+<p>Ce projet consiste à déployer un annuaire <strong>Active Directory</strong> sur un serveur Windows Server 2025 hébergé en machine virtuelle (VMware), puis à y rattacher un poste client Windows 11. Il permet de centraliser la gestion des <strong>utilisateurs</strong>, des <strong>groupes</strong> et des <strong>ordinateurs</strong> du réseau.</p>
+<ul class="proj-list">
+<li>Installer le rôle AD DS et promouvoir le serveur en contrôleur de domaine (nouvelle forêt <code>raph.ad</code>)</li>
+<li>Configurer une adresse IP fixe et le DNS</li>
+<li>Créer des utilisateurs et des groupes, et gérer leur appartenance</li>
+<li>Joindre puis sortir un poste client du domaine</li>
+</ul>
+<h2 class="bts-sio__subtitle proj-about__sub">Sommaire</h2>
+<ol class="proj-toc"><li><a href="#s1">Installation du rôle AD DS</a></li><li><a href="#s2">Promotion du serveur en contrôleur de domaine</a></li><li><a href="#s3">Problème rencontré : adresse IP fixe</a></li><li><a href="#s4">Paramètre complémentaire</a></li><li><a href="#s5">Création d'un utilisateur</a></li><li><a href="#s6">Création d'un groupe</a></li><li><a href="#s7">Ajouter un utilisateur à un groupe</a></li><li><a href="#s8">Joindre une machine au domaine</a></li><li><a href="#s9">Sortir une machine du domaine</a></li></ol>
+</div>
+<section class="proj-block"><h2 class="proj-block__title" id="s1"><span>01</span>Installation du rôle AD DS</h2><p class="proj-block__intro">Depuis le Gestionnaire de serveur de <strong>ORION-AD01</strong> (Windows Server 2025 Standard, IP 192.168.171.140), on lance l'assistant « Ajout de rôles et de fonctionnalités ».</p>
+<div class="proj-step"><div class="proj-step__num">1</div><div class="proj-step__body"><p class="proj-step__text">Lancer l'assistant et cliquer sur <em>Suivant</em> après la page d'introduction.</p><div class="proj-step__figs"><a href="assets/img/ad/ad00.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad00.jpg" alt="Capture d'écran étape 1" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">2</div><div class="proj-step__body"><p class="proj-step__text">Choisir « Installation basée sur un rôle ou une fonctionnalité ».</p><div class="proj-step__figs"><a href="assets/img/ad/ad01.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad01.jpg" alt="Capture d'écran étape 2" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">3</div><div class="proj-step__body"><p class="proj-step__text">Sélectionner le serveur de destination dans le pool de serveurs : <strong>ORION-AD01</strong>.</p><div class="proj-step__figs"><a href="assets/img/ad/ad02.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad02.jpg" alt="Capture d'écran étape 3" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">4</div><div class="proj-step__body"><p class="proj-step__text">Cocher le rôle <strong>Services de domaine Active Directory</strong> et accepter l'ajout des outils d'administration associés.</p><div class="proj-step__figs"><a href="assets/img/ad/ad06.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad06.jpg" alt="Capture d'écran étape 4" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">5</div><div class="proj-step__body"><p class="proj-step__text">Les fonctionnalités par défaut suffisent : <em>Suivant</em>. L'assistant rappelle qu'un serveur DNS est nécessaire sur le réseau.</p><div class="proj-step__figs proj-step__figs--multi"><a href="assets/img/ad/ad05.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad05.jpg" alt="Capture d'écran étape 5" loading="lazy"></a><a href="assets/img/ad/ad04.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad04.jpg" alt="Capture d'écran étape 5" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">6</div><div class="proj-step__body"><p class="proj-step__text">Vérifier le récapitulatif (outils AD DS, centre d'administration, module PowerShell) puis cliquer sur <em>Installer</em>.</p><div class="proj-step__figs"><a href="assets/img/ad/ad03.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad03.jpg" alt="Capture d'écran étape 6" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">7</div><div class="proj-step__body"><p class="proj-step__text">Une fois la jauge à 100 %, l'assistant peut être fermé. Le serveur n'est pas encore contrôleur de domaine : il faut le promouvoir.</p><div class="proj-step__figs"><a href="assets/img/ad/ad07.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad07.jpg" alt="Capture d'écran étape 7" loading="lazy"></a></div></div></div>
+</section>
+<section class="proj-block"><h2 class="proj-block__title" id="s2"><span>02</span>Promotion du serveur en contrôleur de domaine</h2><p class="proj-block__intro">Un clic sur le drapeau d'alerte du Gestionnaire de serveur donne accès à « Promouvoir ce serveur en contrôleur de domaine ».</p>
+<div class="proj-step"><div class="proj-step__num">8</div><div class="proj-step__body"><p class="proj-step__text">Lancer la promotion depuis la notification de configuration post-déploiement.</p><div class="proj-step__figs"><a href="assets/img/ad/ad08.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad08.jpg" alt="Capture d'écran étape 8" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">9</div><div class="proj-step__body"><p class="proj-step__text">Choisir <strong>Ajouter une nouvelle forêt</strong> et définir le nom de domaine racine : <code>raph.ad</code>.</p><div class="proj-step__figs"><a href="assets/img/ad/ad09.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad09.jpg" alt="Capture d'écran étape 9" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">10</div><div class="proj-step__body"><p class="proj-step__text">Niveau fonctionnel de la forêt et du domaine : Windows Server 2025. Serveur DNS et catalogue global cochés, puis saisie du mot de passe DSRM.</p><div class="proj-step__figs"><a href="assets/img/ad/ad10.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad10.jpg" alt="Capture d'écran étape 10" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">11</div><div class="proj-step__body"><p class="proj-step__text">Options DNS : l'avertissement sur la délégation est normal (aucune zone parente), on continue.</p><div class="proj-step__figs"><a href="assets/img/ad/ad11.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad11.jpg" alt="Capture d'écran étape 11" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">12</div><div class="proj-step__body"><p class="proj-step__text">Le nom NetBIOS proposé est <strong>RAPH</strong>.</p><div class="proj-step__figs"><a href="assets/img/ad/ad12.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad12.jpg" alt="Capture d'écran étape 12" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">13</div><div class="proj-step__body"><p class="proj-step__text">Les chemins par défaut (base AD DS, journaux, SYSVOL) sont conservés.</p><div class="proj-step__figs"><a href="assets/img/ad/ad13.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad13.jpg" alt="Capture d'écran étape 13" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">14</div><div class="proj-step__body"><p class="proj-step__text">Examen des options avant installation.</p><div class="proj-step__figs"><a href="assets/img/ad/ad14.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad14.jpg" alt="Capture d'écran étape 14" loading="lazy"></a></div></div></div>
+</section>
+<section class="proj-block"><h2 class="proj-block__title" id="s3"><span>03</span>Problème rencontré : adresse IP fixe</h2><p class="proj-block__intro">La vérification des prérequis signale que le serveur n'a pas d'adresse IP statique. Un contrôleur de domaine doit en avoir une : on la configure avant de poursuivre.</p>
+<div class="proj-step"><div class="proj-step__num">15</div><div class="proj-step__body"><p class="proj-step__text">Win + R puis <code>ncpa.cpl</code> pour ouvrir les connexions réseau.</p><div class="proj-step__figs"><a href="assets/img/ad/ad16.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad16.jpg" alt="Capture d'écran étape 15" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">16</div><div class="proj-step__body"><p class="proj-step__text">Désactivation d'IPv6 (inutilisé ici), puis saisie de la même configuration IPv4 que celle donnée par <code>ipconfig</code> : 192.168.171.140 / 255.255.255.0, passerelle 192.168.171.2.</p><div class="proj-step__figs"><a href="assets/img/ad/ad17.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad17.jpg" alt="Capture d'écran étape 16" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">17</div><div class="proj-step__body"><p class="proj-step__text">Les prérequis sont de nouveau validés : on lance l'installation, le serveur redémarre automatiquement.</p><div class="proj-step__figs"><a href="assets/img/ad/ad15.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad15.jpg" alt="Capture d'écran étape 17" loading="lazy"></a></div></div></div>
+</section>
+<section class="proj-block"><h2 class="proj-block__title" id="s4"><span>04</span>Paramètre complémentaire</h2><p class="proj-block__intro">Dans « Serveur local », la configuration de sécurité renforcée d'Internet Explorer (IE ESC) est désactivée pour les administrateurs et les utilisateurs afin de faciliter la navigation depuis le serveur en laboratoire.</p>
+<div class="proj-step"><div class="proj-step__num">18</div><div class="proj-step__body"><p class="proj-step__text">Serveur local → IE ESC → <em>Désactivé</em>.</p><div class="proj-step__figs proj-step__figs--multi"><a href="assets/img/ad/ad19.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad19.jpg" alt="Capture d'écran étape 18" loading="lazy"></a><a href="assets/img/ad/ad20.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad20.jpg" alt="Capture d'écran étape 18" loading="lazy"></a></div></div></div>
+</section>
+<section class="proj-block"><h2 class="proj-block__title" id="s5"><span>05</span>Création d'un utilisateur</h2><p class="proj-block__intro">Dans la console « Utilisateurs et ordinateurs Active Directory », clic droit sur l'unité d'organisation voulue.</p>
+<div class="proj-step"><div class="proj-step__num">19</div><div class="proj-step__body"><p class="proj-step__text"><strong>Nouveau → Utilisateur</strong>.</p><div class="proj-step__figs"><a href="assets/img/ad/ad21.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad21.jpg" alt="Capture d'écran étape 19" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">20</div><div class="proj-step__body"><p class="proj-step__text">Renseigner le prénom, le nom, l'initiale et le nom d'ouverture de session (<code>@raph.ad</code>).</p><div class="proj-step__figs"><a href="assets/img/ad/ad22.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad22.jpg" alt="Capture d'écran étape 20" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">21</div><div class="proj-step__body"><p class="proj-step__text">Mot de passe temporaire, avec l'option « L'utilisateur doit changer le mot de passe à la prochaine ouverture de session ».</p><div class="proj-step__figs"><a href="assets/img/ad/ad24.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad24.jpg" alt="Capture d'écran étape 21" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">22</div><div class="proj-step__body"><p class="proj-step__text">Récapitulatif avant création : ici le compte <code>mada_adm@raph.ad</code>.</p><div class="proj-step__figs"><a href="assets/img/ad/ad25.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad25.jpg" alt="Capture d'écran étape 22" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">23</div><div class="proj-step__body"><p class="proj-step__text"><strong>Utilisateur type :</strong> toujours renseigner l'adresse e-mail et les initiales dans l'onglet Général.</p><div class="proj-step__figs"><a href="assets/img/ad/ad23.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad23.jpg" alt="Capture d'écran étape 23" loading="lazy"></a></div></div></div>
+</section>
+<section class="proj-block"><h2 class="proj-block__title" id="s6"><span>06</span>Création d'un groupe</h2><p class="proj-block__intro">Même démarche que pour l'utilisateur : clic droit sur l'unité d'organisation, puis <strong>Nouveau → Groupe</strong>.</p>
+<div class="proj-step"><div class="proj-step__num">24</div><div class="proj-step__body"><p class="proj-step__text">Menu contextuel « Nouveau ».</p><div class="proj-step__figs"><a href="assets/img/ad/ad26.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad26.jpg" alt="Capture d'écran étape 24" loading="lazy"></a></div></div></div>
+</section>
+<section class="proj-block"><h2 class="proj-block__title" id="s7"><span>07</span>Ajouter un utilisateur à un groupe</h2><p class="proj-block__intro">Deux méthodes sont possibles selon qu'on part de l'utilisateur ou du groupe.</p>
+<div class="proj-step"><div class="proj-step__num">25</div><div class="proj-step__body"><p class="proj-step__text"><strong>Méthode 1 — depuis l'utilisateur :</strong> Propriétés → onglet <em>Membre de</em> → <em>Ajouter</em>.</p><div class="proj-step__figs proj-step__figs--multi"><a href="assets/img/ad/ad27.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad27.jpg" alt="Capture d'écran étape 25" loading="lazy"></a><a href="assets/img/ad/ad28.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad28.jpg" alt="Capture d'écran étape 25" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">26</div><div class="proj-step__body"><p class="proj-step__text">Saisir le nom du groupe, vérifier le nom pour corriger une éventuelle erreur, puis valider.</p><div class="proj-step__figs"><a href="assets/img/ad/ad29.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad29.jpg" alt="Capture d'écran étape 26" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">27</div><div class="proj-step__body"><p class="proj-step__text"><strong>Méthode 2 — depuis le groupe :</strong> Propriétés du groupe (ici <code>groupe_compta</code>) → onglet <em>Membres</em> → <em>Ajouter</em>.</p><div class="proj-step__figs"><a href="assets/img/ad/ad30.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad30.jpg" alt="Capture d'écran étape 27" loading="lazy"></a></div></div></div>
+</section>
+<section class="proj-block"><h2 class="proj-block__title" id="s8"><span>08</span>Joindre une machine au domaine</h2><p class="proj-block__intro">Poste client : <strong>WIN11-PC-01</strong> (Windows 11).</p>
+<div class="proj-step"><div class="proj-step__num">28</div><div class="proj-step__body"><p class="proj-step__text">Win + R puis <code>ncpa.cpl</code>.</p><div class="proj-step__figs"><a href="assets/img/ad/ad31.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad31.jpg" alt="Capture d'écran étape 28" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">29</div><div class="proj-step__body"><p class="proj-step__text">Dans les propriétés IPv4, renseigner l'IP du serveur AD comme <strong>serveur DNS préféré</strong> (il joue aussi le rôle de serveur DNS).</p><div class="proj-step__figs"><a href="assets/img/ad/ad32.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad32.jpg" alt="Capture d'écran étape 29" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">30</div><div class="proj-step__body"><p class="proj-step__text">Win + R puis <code>sysdm.cpl</code> → bouton <em>Modifier</em>.</p><div class="proj-step__figs"><a href="assets/img/ad/ad33.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad33.jpg" alt="Capture d'écran étape 30" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">31</div><div class="proj-step__body"><p class="proj-step__text">Cocher « Domaine » et saisir le nom du domaine : <code>raph.ad</code>.</p><div class="proj-step__figs"><a href="assets/img/ad/ad34.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad34.jpg" alt="Capture d'écran étape 31" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">32</div><div class="proj-step__body"><p class="proj-step__text">S'authentifier avec un compte autorisé à joindre des machines au domaine (ici l'Administrateur). Un redémarrage est demandé.</p><div class="proj-step__figs"><a href="assets/img/ad/ad35.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad35.jpg" alt="Capture d'écran étape 32" loading="lazy"></a></div></div></div>
+</section>
+<section class="proj-block"><h2 class="proj-block__title" id="s9"><span>09</span>Sortir une machine du domaine</h2><p class="proj-block__intro">Il faut disposer du compte local de la machine, puis repasser en membre du « WORKGROUP ».</p>
+<div class="proj-step"><div class="proj-step__num">33</div><div class="proj-step__body"><p class="proj-step__text">Repasser en groupe de travail ; Windows prévient qu'il faudra ensuite se connecter avec un compte local.</p><div class="proj-step__figs"><a href="assets/img/ad/ad36.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad36.jpg" alt="Capture d'écran étape 33" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">34</div><div class="proj-step__body"><p class="proj-step__text">L'authentification demandée est encore celle du domaine <code>raph.ad</code>.</p><div class="proj-step__figs"><a href="assets/img/ad/ad37.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad37.jpg" alt="Capture d'écran étape 34" loading="lazy"></a></div></div></div>
+<div class="proj-step"><div class="proj-step__num">35</div><div class="proj-step__body"><p class="proj-step__text">Pour en sortir, utiliser la syntaxe <code>.\</code> suivie du compte local de la machine, ici <code>.\Admin_local</code>.</p><div class="proj-step__figs"><a href="assets/img/ad/ad38.jpg" class="proj-fig" target="_blank" rel="noopener"><img src="assets/img/ad/ad38.jpg" alt="Capture d'écran étape 35" loading="lazy"></a></div></div></div>
+</section>
+<div class="proj-end">
+<h2 class="bts-sio__subtitle">Bilan</h2>
+<p>Le domaine <strong>raph.ad</strong> est opérationnel : le serveur ORION-AD01 est contrôleur de domaine et serveur DNS, des comptes et groupes ont été créés, et un poste Windows 11 a été intégré puis retiré du domaine. Cette réalisation m'a permis de mettre en pratique l'administration d'un annuaire, la résolution d'un problème de prérequis (IP statique) et la gestion des accès utilisateurs.</p>
+<a href="index.html#Projet" class="button">Voir les autres projets</a>
+</div>
+</div>
+</main>
+<footer class="footer">
+<p class="footer__title">Raphael</p>
+<div class="footer__social">
+<a href="#" class="footer__icon"><i class='bx bxl-linkedin'></i></a>
+<a href="#" class="footer__icon"><i class='bx bxl-github'></i></a>
+</div>
+<p class="footer__copy">&#169; Raphaël JORITE-URSULET</p>
+</footer>
+<script src="https://unpkg.com/scrollreveal"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
